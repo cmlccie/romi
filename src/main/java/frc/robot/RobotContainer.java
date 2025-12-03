@@ -10,6 +10,9 @@ import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.commands.ArcadeDrive;
 import frc.robot.commands.AutonomousDistance;
 import frc.robot.commands.AutonomousTime;
+import frc.robot.commands.CircleTrash;
+import frc.robot.commands.Hourglass;
+import frc.robot.commands.Twirly;
 import frc.robot.subsystems.Drivetrain;
 import edu.wpi.first.wpilibj.romi.OnBoardIO;
 import edu.wpi.first.wpilibj.romi.OnBoardIO.ChannelMode;
@@ -17,6 +20,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.PrintCommand;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 /**
@@ -69,6 +73,15 @@ public class RobotContainer {
     onboardButtonA
         .onTrue(new PrintCommand("Button A Pressed"))
         .onFalse(new PrintCommand("Button A Released"));
+
+
+    // Button bindings
+    JoystickButton xButton = new JoystickButton(m_controller, 2);
+    xButton.onTrue(new CircleTrash(m_drivetrain));
+    JoystickButton yButton = new JoystickButton(m_controller, 4);
+    yButton.onTrue(new Twirly(m_drivetrain));
+    JoystickButton sButton = new JoystickButton(m_controller, 1);
+    sButton.onTrue(new Hourglass(m_drivetrain));
 
     // Setup SmartDashboard options
     m_chooser.setDefaultOption("Auto Routine Distance", new AutonomousDistance(m_drivetrain));
